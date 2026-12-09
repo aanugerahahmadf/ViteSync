@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+<linearGradient id="bg" x1="96" y1="64" x2="928" y2="992" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#4AC0FF"/>
+<stop offset="0.5" stop-color="#1F86EE"/>
+<stop offset="1" stop-color="#0A3FBF"/>
+</linearGradient>
+<radialGradient id="glow" cx="312" cy="236" r="640" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#FFFFFF" stop-opacity="0.28"/>
+<stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.06"/>
+<stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<defs>
+<linearGradient id="pulse" x1="300" y1="420" x2="740" y2="640" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#FFFFFF"/>
+<stop offset="1" stop-color="#E6F8FF"/>
+</linearGradient>
+<linearGradient id="arc" x1="240" y1="300" x2="800" y2="760" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#FFFFFF"/>
+<stop offset="1" stop-color="#7FD9FF"/>
+</linearGradient>
+</defs>
+<rect width="1024" height="1024"  fill="url(#bg)"/>
+<rect width="1024" height="1024"  fill="url(#glow)"/>
+<g>
+<circle cx="512" cy="512" r="330" fill="none" stroke="url(#arc)" stroke-width="56" stroke-linecap="round"
+stroke-dasharray="1613 461" transform="rotate(-5 512 512)"/>
+<path d="M533.4 240.1 L543.4 127.9 L616.9 190.4 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round"/>
+<path d="M280 534 H360 L408 474 L470 618 L532 400 L594 578 L644 534 H750" fill="none" stroke="url(#pulse)" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

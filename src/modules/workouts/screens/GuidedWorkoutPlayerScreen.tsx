@@ -1,0 +1,5 @@
+import { useState } from "react";
+import { router, useLocalSearchParams } from "expo-router";
+import { AppBar, ScrollScreen } from "@/components/layout/Screen";
+import { AppText, Button, Card, ProgressBar } from "@/components/ui";
+export function GuidedWorkoutPlayerScreen() { const { sessionId } = useLocalSearchParams<{ sessionId: string }>(); const [step, setStep] = useState(1); const total = 5; return <><AppBar title="Guided workout" subtitle={sessionId} /><ScrollScreen><Card><AppText variant="caption">Step {step} of {total}</AppText><ProgressBar value={step / total} /><AppText variant="display" align="center">{["Warm-up", "Squat pattern", "Push pattern", "Core finisher", "Cooldown"][step - 1]}</AppText><AppText color="textMuted" align="center">Move with control. Breathe steadily. Choose an easier variation when needed.</AppText></Card>{step < total ? <Button label="Complete & next" onPress={() => setStep((value) => value + 1)} /> : <Button label="Finish workout" onPress={() => router.replace("/workouts")} />}</ScrollScreen></>; }

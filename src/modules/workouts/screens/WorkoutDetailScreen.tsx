@@ -1,0 +1,4 @@
+import { router, useLocalSearchParams } from "expo-router";
+import { AppBar, ScrollScreen } from "@/components/layout/Screen";
+import { AppText, Button, Card } from "@/components/ui";
+export function WorkoutDetailScreen() { const { workoutId } = useLocalSearchParams<{ workoutId: string }>(); return <><AppBar title="Workout plan" back /><ScrollScreen><Card><AppText variant="display">{workoutId?.replaceAll("-", " ")}</AppText><AppText color="textMuted">Warm-up · strength block · cooldown</AppText><Button label="Start guided workout" onPress={() => router.push({ pathname: "/workouts/player/[sessionId]", params: { sessionId: workoutId ?? "new" } })} /></Card>{["Warm-up · 4 min", "Squat pattern · 3 rounds", "Push pattern · 3 rounds", "Core finisher · 2 rounds", "Cooldown · 3 min"].map((item) => <Card key={item}><AppText>{item}</AppText></Card>)}</ScrollScreen></>; }

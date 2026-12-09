@@ -1,0 +1,6 @@
+import { useState } from "react";
+import { router } from "expo-router";
+import { useTranslation } from "react-i18next";
+import { AppBar, ScrollScreen } from "@/components/layout/Screen";
+import { AppText, Button, Card, Chip } from "@/components/ui";
+export function WorkoutGeneratorScreen() { const { t } = useTranslation(); const [minutes, setMinutes] = useState(20); const [focus, setFocus] = useState("full_body"); return <><AppBar title={t("workouts:generator")} back /><ScrollScreen><Card><AppText variant="heading">{t("workouts:customize")}</AppText><AppText>{t("workouts:duration")}</AppText><ScrollScreen style={{ flexDirection: "row", padding: 0 }} bottomInset={0}>{[10, 20, 30, 45].map((value) => <Chip key={value} label={`${value} min`} selected={minutes === value} onPress={() => setMinutes(value)} />)}</ScrollScreen><AppText>{t("workouts:focus")}</AppText><ScrollScreen style={{ flexDirection: "row", padding: 0 }} bottomInset={0}>{["full_body", "legs", "upper_body", "core"].map((value) => <Chip key={value} label={value.replace("_", " ")} selected={focus === value} onPress={() => setFocus(value)} />)}</ScrollScreen><Button label={t("workouts:generate")} onPress={() => router.push({ pathname: "/workouts/[workoutId]", params: { workoutId: `${focus}-${minutes}` } })} /></Card></ScrollScreen></>; }

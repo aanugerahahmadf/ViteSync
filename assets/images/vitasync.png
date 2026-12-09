@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">VitaSync app icon</title>
+  <desc id="desc">Modern health, activity, and synchronization symbol with a pulse line inside a sync ring.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="96" y1="64" x2="928" y2="960" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#073B4C"/>
+      <stop offset="0.52" stop-color="#0B7A8F"/>
+      <stop offset="1" stop-color="#15B8A6"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="204" y1="512" x2="820" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFB84D"/>
+      <stop offset="1" stop-color="#FF6B4A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="512" cy="512" r="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#000000" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+
+  <g filter="url(#shadow)">
+    <circle cx="512" cy="512" r="324" fill="#FFFFFF" fill-opacity="0.12"/>
+    <circle cx="512" cy="512" r="324" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="28"/>
+    <circle cx="512" cy="512" r="324" fill="none" stroke="url(#accent)" stroke-width="36" stroke-linecap="round" stroke-dasharray="1280 620" stroke-dashoffset="-240" transform="rotate(-32 512 512)"/>
+
+    <path d="M188 544 H312 L380 384 L468 672 L548 432 L620 544 H836"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="52"
+      stroke-linecap="round"
+      stroke-linejoin="round"/>
+
+    <path d="M760 286 A246 246 0 0 1 844 384"
+      fill="none"
+      stroke="url(#accent)"
+      stroke-width="42"
+      stroke-linecap="round"/>
+    <path d="M846 386 L868 306 L792 342 Z" fill="#FF8A4C"/>
+  </g>
+</svg>
