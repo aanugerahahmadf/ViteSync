@@ -27,6 +27,7 @@ import type { UnitSystem } from "@/modules/profile/types/profile.types";
 
 import { useActivities } from "@/modules/activities/hooks/useActivities";
 import { useHealthMetrics } from "@/modules/health/hooks/useHealth";
+import { useDevicePedometer } from "@/modules/health/hooks/useDevicePedometer";
 import { useReadiness } from "@/modules/insights/hooks/useReadiness";
 import { useProfile } from "@/modules/profile/hooks/useProfile";
 
@@ -45,6 +46,7 @@ export function HomeScreen() {
   const profile = useProfile();
   const activities = useActivities();
   const health = useHealthMetrics(7);
+  const pedometer = useDevicePedometer();
   const { readiness } = useReadiness();
 
   const units: UnitSystem = profile.data?.units ?? "metric";
@@ -65,10 +67,15 @@ export function HomeScreen() {
   const latestSleep = latest?.sleep;
   const latestWeight = latest?.weight;
   const latestWater = latest?.water;
-  const steps = latestSteps?.recorded_on === today ? Number(latestSteps.value) : null;
+  const latestHeartRate = latest?.heart_rate;
+  const latestCalories = latest?.calories;
+  const loggedSteps = latestSteps?.recorded_on === today ? Number(latestSteps.value) : null;
+  const steps = loggedSteps ?? pedometer.steps;
   const sleep = latestSleep && latestSleep.recorded_on >= today ? Number(latestSleep.value) : null;
   const weight = latestWeight ? Number(latestWeight.value) : null;
   const water = latestWater?.recorded_on === today ? Number(latestWater.value) : null;
+  const heartRate = latestHeartRate?.recorded_on === today ? Number(latestHeartRate.value) : null;
+  const calories = latestCalories?.recorded_on === today ? Number(latestCalories.value) : null;
 
   const readinessValue = readiness.ready ? readiness.score : null;
 
@@ -125,6 +132,18 @@ export function HomeScreen() {
             value={weight != null ? weight.toFixed(1) : "—"}
             unit={weight != null ? (units === "metric" ? t("common:kg") : t("common:lb")) : undefined}
           />
+          <StatTile
+            icon="heart-outline"
+            label={t("health:heartRateLive")}
+            value={heartRate != null ? heartRate.toFixed(0) : "—"}
+            unit={heartRate != null ? t("common:bpm") : undefined}
+          />
+          <StatTile
+            icon="flame-outline"
+            label={t("health:calories")}
+            value={calories != null ? formatNumber(calories, locale) : "—"}
+            unit={calories != null ? t("common:kcal") : undefined}
+          />
         </View>
 
         <SectionHeader title={t("home:quickActions")} />
@@ -151,13 +170,18 @@ export function HomeScreen() {
           />
           <ListRow
             icon="heart-outline"
-            label="Open health hub"
+            label={t("home:openHealth")}
             onPress={() => router.push("/health" as never)}
           />
           <ListRow
             icon="fitness-outline"
-            label="Home workouts"
+            label={t("home:homeWorkouts")}
             onPress={() => router.push("/workouts" as never)}
+          />
+          <ListRow
+            icon="alert-circle-outline"
+            label={t("home:logSymptoms")}
+            onPress={() => router.push("/health/symptoms")}
           />
         </Card>
 

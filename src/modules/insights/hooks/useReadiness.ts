@@ -4,6 +4,7 @@ import { useActivities } from "@/modules/activities/hooks/useActivities";
 import { useHealthMetrics } from "@/modules/health/hooks/useHealth";
 
 import { computeReadiness } from "../services/readiness.service";
+import { computeSmartInsightReport } from "../services/smart-ai.service";
 
 export const insightKeys = {
   all: ["insights"] as const,
@@ -22,9 +23,14 @@ export function useReadiness() {
     () => computeReadiness(health.data?.metrics ?? [], activities.data ?? []),
     [health.data, activities.data],
   );
+  const smartReport = useMemo(
+    () => computeSmartInsightReport(health.data?.metrics ?? [], activities.data ?? []),
+    [health.data, activities.data],
+  );
 
   return {
     readiness,
+    smartReport,
     isLoading: health.isLoading || activities.isLoading,
     isError: health.isError || activities.isError,
     refetch: () => {

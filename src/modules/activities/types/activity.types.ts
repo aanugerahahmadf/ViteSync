@@ -19,6 +19,9 @@ export type RoutePoint = {
   longitude: number;
   /** Seconds since the recording started. */
   t: number;
+  altitude_m?: number | null;
+  accuracy_m?: number | null;
+  speed_mps?: number | null;
 };
 
 export type Activity = {

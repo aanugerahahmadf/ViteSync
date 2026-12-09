@@ -7,7 +7,7 @@ import { AppBar, ScrollScreen } from "@/components/layout/Screen";
 import { QueryBoundary } from "@/components/feedback/States";
 import { AppText, Button, Card, Chip, FormField } from "@/components/ui";
 import { useHealthMetrics, useLogHealthMetric } from "../hooks/useHealth";
-import { HEALTH_METRICS, HEALTH_METRIC_UNITS, type HealthMetricKind } from "../types/health.types";
+import { HEALTH_METRICS, HEALTH_METRIC_RANGES, HEALTH_METRIC_UNITS, type HealthMetricKind } from "../types/health.types";
 
 export function HealthLogScreen() {
   const { t } = useTranslation();
@@ -20,7 +20,11 @@ export function HealthLogScreen() {
 
   async function save() {
     const parsed = Number(value);
-    if (!Number.isFinite(parsed) || parsed <= 0) return;
+    const range = HEALTH_METRIC_RANGES[metric];
+    if (!Number.isFinite(parsed) || parsed < range.min || parsed > range.max) {
+      Alert.alert(t("health:invalid"), t("health:rangeInvalid"));
+      return;
+    }
     try {
       await mutation.mutateAsync({ metric, value: parsed, unit });
       setValue("");

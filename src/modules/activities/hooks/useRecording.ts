@@ -1,7 +1,7 @@
 import * as Location from "expo-location";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { acceptPoint, haversineMeters } from "../services/geo.service";
+import { acceptPoint, haversineMeters, routeElevationGain } from "../services/geo.service";
 import type { RoutePoint } from "../types/activity.types";
 
 export type RecordingStatus = "idle" | "recording" | "paused" | "finished";
@@ -11,6 +11,7 @@ export type RecordingPayload = {
   points: RoutePoint[];
   duration_s: number;
   distance_m: number;
+  elevation_gain_m: number;
   started_at: string;
 };
 
@@ -73,6 +74,9 @@ export function useRecording() {
             latitude: update.coords.latitude,
             longitude: update.coords.longitude,
             t: Math.round((Date.now() - (startedAtRef.current?.getTime() ?? Date.now())) / 1000),
+            altitude_m: update.coords.altitude,
+            accuracy_m: update.coords.accuracy,
+            speed_mps: update.coords.speed,
           };
           const previous = pointsRef.current[pointsRef.current.length - 1] ?? null;
           if (!acceptPoint(previous, next, accuracy)) return;
@@ -126,6 +130,7 @@ export function useRecording() {
       points: pointsRef.current,
       duration_s: elapsed,
       distance_m: Math.round(distance * 10) / 10,
+      elevation_gain_m: routeElevationGain(pointsRef.current),
       started_at: (startedAtRef.current ?? new Date()).toISOString(),
     };
   }, [distance, elapsed, stopWatching]);

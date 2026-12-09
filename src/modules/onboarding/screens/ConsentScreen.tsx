@@ -82,7 +82,7 @@ export function ConsentScreen() {
         <Button
           label={t("onboarding:continue")}
           disabled={!valid}
-          onPress={() => router.push("/onboarding/profile")}
+           onPress={() => router.push("/complete-profile/profile")}
         />
       </ScrollScreen>
     </View>

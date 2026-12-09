@@ -119,6 +119,64 @@ export type Database = {
         Update: Partial<Database["public"]["Tables"]["health_metrics"]["Insert"]>;
         Relationships: [];
       };
+      health_readings: {
+        Row: {
+          id: string;
+          user_id: string;
+          metric: string;
+          value: number;
+          unit: string;
+          measured_at: string;
+          source: string;
+          context: string;
+          quality: number | null;
+          device_name: string | null;
+          notes: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id?: string;
+          metric: string;
+          value: number;
+          unit: string;
+          measured_at?: string;
+          source?: string;
+          context?: string;
+          quality?: number | null;
+          device_name?: string | null;
+          notes?: string;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["health_readings"]["Insert"]>;
+        Relationships: [];
+      };
+      health_symptom_events: {
+        Row: {
+          id: string;
+          user_id: string;
+          symptom_code: string;
+          severity: number;
+          started_at: string;
+          resolved_at: string | null;
+          notes: string;
+          triage_level: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id?: string;
+          symptom_code: string;
+          severity: number;
+          started_at?: string;
+          resolved_at?: string | null;
+          notes?: string;
+          triage_level: string;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["health_symptom_events"]["Insert"]>;
+        Relationships: [];
+      };
       goals: {
         Row: {
           id: string;

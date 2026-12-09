@@ -45,6 +45,6 @@ export function AboutScreen() {
   const { t } = useTranslation();
   return <><AppBar title={t("settings:about")} back /><ScrollScreen><Card><AppText variant="heading">ViteSync</AppText><AppText color="textMuted">{t("settings:disclaimerBody")}</AppText></Card></ScrollScreen></>;
 }
-function PreferenceScreen({ title, options }: { title: string; options: Array<[string, (() => void) | undefined]> }) {
+function PreferenceScreen({ title, options }: { title: string; options: [string, (() => void) | undefined][] }) {
   return <><AppBar title={title} back /><ScrollScreen><Card>{options.map(([label, onPress]) => <Chip key={label} label={label} onPress={onPress ?? (() => undefined)} />)}</Card></ScrollScreen></>;
 }

@@ -29,6 +29,7 @@ function RootNavigator() {
       >
         <Stack.Screen name="index" />
         <Stack.Screen name="(auth)/auth" />
+        <Stack.Screen name="complete-profile" />
         <Stack.Screen name="onboarding" />
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="activities/new" options={{ presentation: "modal" }} />

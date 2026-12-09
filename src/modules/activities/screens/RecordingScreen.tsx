@@ -33,7 +33,7 @@ export function RecordingScreen() {
         started_at: payload.started_at,
         duration_s: payload.duration_s,
         distance_m: payload.distance_m,
-        elevation_gain_m: 0,
+        elevation_gain_m: payload.elevation_gain_m,
         route: payload.points.length > 0 ? { points: payload.points } : null,
       });
       Alert.alert(

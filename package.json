@@ -19,15 +19,16 @@
     "@supabase/server": "^1.10.0",
     "@supabase/supabase-js": "^2.120.0",
     "@tanstack/react-query": "^5.108.7",
+    "@vitesync/smart-ai": "file:../SmartAI",
     "convex": "^1.31.7",
     "expo": "~58.1.2",
     "expo-age-range": "^58.0.3",
-    "expo-app-intents": "~0.5.21",
     "expo-apple-authentication": "~58.0.3",
     "expo-application": "~58.1.2",
     "expo-asset": "~58.0.21",
     "expo-audio": "~58.0.12",
     "expo-auth-session": "~58.0.20",
+    "expo-blur": "~58.0.6",
     "expo-build-properties": "~58.0.12",
     "expo-constants": "~58.0.16",
     "expo-crypto": "~58.0.9",
@@ -87,5 +88,8 @@
     "test": "jest --runInBand",
     "test:watch": "jest --watch"
   },
-  "private": true
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0 <23"
+  }
 }

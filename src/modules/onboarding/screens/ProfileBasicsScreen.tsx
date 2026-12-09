@@ -38,7 +38,7 @@ export function ProfileBasicsScreen() {
       return;
     }
     setErrors({});
-    router.push("/onboarding/body");
+     router.push("/complete-profile/body");
   };
 
   const sexes: { value: Sex; label: string }[] = [

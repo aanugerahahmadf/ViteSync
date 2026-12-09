@@ -23,7 +23,7 @@ import { getLocale } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme/ThemeProvider";
 
 import { useActivity, useDeleteActivity } from "../hooks/useActivities";
-import { buildSplits, paceSecondsPerKm } from "../services/geo.service";
+import { buildSplits, calculateRouteStats, paceSecondsPerKm } from "../services/geo.service";
 import { activityLabel } from "../types/activity.types";
 
 export function ActivityDetailScreen() {
@@ -53,6 +53,7 @@ export function ActivityDetailScreen() {
   const data = activity.data;
   const points = data?.route?.points ?? [];
   const splits = buildSplits(points);
+  const routeStats = calculateRouteStats(points);
   const pace = data ? paceSecondsPerKm(Number(data.distance_m), Number(data.duration_s)) : 0;
 
   return (
@@ -100,8 +101,23 @@ export function ActivityDetailScreen() {
                 <StatTile label={t("activities:avgPace")} value={pace > 0 ? formatPace(pace, "metric") : "—"} />
                 <StatTile
                   label={t("activities:elevation")}
-                  value={Number(data.elevation_gain_m).toFixed(0)}
-                  unit={t("common:cm") ? "m" : "m"}
+                  value={routeStats.elevationGainM > 0 ? routeStats.elevationGainM.toFixed(0) : Number(data.elevation_gain_m).toFixed(0)}
+                  unit="m"
+                />
+                <StatTile
+                  label={t("activities:maxSpeed")}
+                  value={routeStats.maxSpeedMps > 0 ? (routeStats.maxSpeedMps * 3.6).toFixed(1) : "—"}
+                  unit={routeStats.maxSpeedMps > 0 ? "km/h" : undefined}
+                />
+                <StatTile
+                  label={t("activities:gpsAccuracy")}
+                  value={routeStats.averageAccuracyM != null ? routeStats.averageAccuracyM.toFixed(0) : "—"}
+                  unit={routeStats.averageAccuracyM != null ? "m" : undefined}
+                />
+                <StatTile
+                  label={t("activities:highestAltitude")}
+                  value={routeStats.highestAltitudeM != null ? routeStats.highestAltitudeM.toFixed(0) : "—"}
+                  unit={routeStats.highestAltitudeM != null ? "m" : undefined}
                 />
                 <StatTile
                   label={t("activities:heartRate")}

@@ -23,7 +23,7 @@ export function ReadinessScreen() {
   const { t } = useTranslation();
   const { spacing } = useTheme();
   const locale = getLocale();
-  const { readiness, isLoading, isError, refetch } = useReadiness();
+  const { readiness, smartReport, isLoading, isError, refetch } = useReadiness();
 
   return (
     <View style={{ flex: 1 }}>
@@ -34,7 +34,21 @@ export function ReadinessScreen() {
           isError={isError}
           onRetry={refetch}
           emptyTitle={t("insights:insufficient")}
-        >
+          >
+          {smartReport.safetySignals.length > 0 ? (
+            <>
+              <SectionHeader title={t("insights:safetySignals")} />
+              {smartReport.safetySignals.slice(0, 5).map((signal: (typeof smartReport.safetySignals)[number]) => (
+                <Card key={`${signal.metric}-${signal.date}-${signal.value}`} style={{ gap: spacing.xs }}>
+                  <AppText variant="heading" color={signal.level === "urgent" ? "danger" : "warning"}>
+                    {t(`health:${signal.metric}`)}
+                  </AppText>
+                  <AppText color="textMuted">{signal.message}</AppText>
+                  <AppText>{signal.action}</AppText>
+                </Card>
+              ))}
+            </>
+          ) : null}
           {!readiness.ready ? (
             <Card style={{ gap: spacing.sm }}>
               <AppText variant="heading">{t("insights:insufficient")}</AppText>

@@ -1,1 +1,1 @@
-export { ConsentScreen as default } from "@/modules/onboarding/screens/ConsentScreen";
+export { WelcomeScreen as default } from "@/modules/auth/screens/WelcomeScreen";

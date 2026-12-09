@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
+import { BlurView } from "expo-blur";
 import type { BottomTabBarProps } from "expo-router/js-tabs";
 import { Platform, Pressable, StyleSheet, View } from "react-native";
 
@@ -21,6 +22,17 @@ const ACTIVE_ICONS: Record<string, React.ComponentProps<typeof Ionicons>["name"]
   profile: "person",
 };
 
+function withAlpha(color: string, alpha: number): string {
+  if (!color.startsWith("#") || (color.length !== 7 && color.length !== 4)) return color;
+  const hex = color.length === 4
+    ? color.slice(1).split("").map((value) => value + value).join("")
+    : color.slice(1);
+  const red = Number.parseInt(hex.slice(0, 2), 16);
+  const green = Number.parseInt(hex.slice(2, 4), 16);
+  const blue = Number.parseInt(hex.slice(4, 6), 16);
+  return `rgba(${red}, ${green}, ${blue}, ${alpha})`;
+}
+
 export function CapsuleNavBar({ state, descriptors, emitter, navigateToTab, insets }: BottomTabBarProps) {
   const { colors, radii, spacing } = useTheme();
 
@@ -31,17 +43,23 @@ export function CapsuleNavBar({ state, descriptors, emitter, navigateToTab, inse
     >
       <View
         style={[
-          styles.bar,
-          {
-            backgroundColor: colors.surface,
-            borderColor: colors.border,
+           styles.bar,
+           {
+             backgroundColor: "transparent",
+             borderColor: colors.border,
             borderRadius: radii.pill,
             paddingHorizontal: spacing.sm,
-            shadowColor: "#000",
-          },
-        ]}
-      >
-        {state.routes.map((route, index) => {
+             shadowColor: "#000",
+           },
+         ]}
+       >
+         <BlurView
+           intensity={50}
+           tint="default"
+           blurMethod="dimezisBlurViewSdk31Plus"
+           style={[StyleSheet.absoluteFill, { backgroundColor: withAlpha(colors.surface, 0.5) }]}
+         />
+         {state.routes.map((route, index) => {
           const focused = state.index === index;
           const isRecord = route.name === "record";
           const label =
@@ -115,6 +133,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   bar: {
+    position: "relative",
+    overflow: "hidden",
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",

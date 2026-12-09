@@ -24,7 +24,7 @@ export function BootGateScreen() {
   useEffect(() => {
     if (!configured) return;
     if (status === "signedOut") {
-      router.replace("/auth");
+      router.replace("/onboarding");
       return;
     }
     if (status !== "signedIn") return;
@@ -35,7 +35,10 @@ export function BootGateScreen() {
       return;
     }
     if (!profile.data?.onboarding_completed) {
-      router.replace("/onboarding");
+      // A newly-created Clerk/Google account must complete its profile before
+      // entering the app. The route aliases the existing three-step profile
+      // flow so auth navigation has one explicit destination.
+      router.replace("/complete-profile");
       return;
     }
     router.replace("/home");

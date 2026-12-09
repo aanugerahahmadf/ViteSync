@@ -1,34 +1,35 @@
 {
   "expo": {
     "name": "vitesync",
+    "newArchEnabled": false,
     "slug": "vitesync",
     "version": "1.0.0",
-    "orientation": "portrait",
     "icon": "./assets/images/icon.png",
+    "orientation": "portrait",
     "scheme": "vitesync",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/images/icon.png",
       "bundleIdentifier": "com.aanugerahaf16.vitesync",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSMotionUsageDescription": "Sehatku menggunakan gerakan perangkat untuk menghitung langkah harianmu."
       }
     },
     "android": {
+      "predictiveBackGestureEnabled": false,
+      "package": "com.aanugerahaf16.vitesync",
       "icon": "./assets/images/icon.png",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false,
-      "package": "com.aanugerahaf16.vitesync",
       "permissions": [
         "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS",
         "android.permission.FOREGROUND_SERVICE",
-        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.ACTIVITY_RECOGNITION"
       ]
     },
     "web": {
@@ -37,16 +38,16 @@
     },
     "plugins": [
       "expo-router",
+      "./plugins/with-gradle-98",
       [
         "expo-splash-screen",
         {
           "backgroundColor": "#208AEF",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+           "imageWidth": 76
         }
       ],
       "expo-sqlite",
-      "expo-app-intents",
       "expo-asset",
       "expo-audio",
       [
@@ -74,11 +75,7 @@
     "experiments": {
       "typedRoutes": false,
       "reactCompiler": true,
-      "inlineModules": {
-        "watchedDirectories": [
-          "app-intents"
-        ]
-      }
+      "tsconfigPaths": true
     },
     "extra": {
       "router": {
