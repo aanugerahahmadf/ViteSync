@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
 import { OfflineBanner } from "@/components/feedback/States";
-import { AppBar, ScrollScreen } from "@/components/layout/Screen";
+import { AppBar, Screen, ScrollScreen } from "@/components/layout/Screen";
 import {
   AppText,
   Card,
@@ -80,12 +80,12 @@ export function HomeScreen() {
   const readinessValue = readiness.ready ? readiness.score : null;
 
   return (
-    <View style={{ flex: 1 }}>
+    <Screen edges={["top"]}>
       <AppBar
         title={t("home:greeting", { name: firstName })}
         subtitle={t(greetingKey())}
       />
-      <ScrollScreen refreshing={activities.isRefetching} onRefresh={() => void activities.refetch()}>
+      <ScrollScreen withTabBarInset topInset={false} refreshing={activities.isRefetching} onRefresh={() => void activities.refetch()}>
         <OfflineBanner />
 
         <Card style={{ gap: spacing.sm }}>
@@ -214,8 +214,7 @@ export function HomeScreen() {
         <AppText variant="caption" color="textMuted" align="center" style={{ marginTop: spacing.lg }}>
           {formatDate(new Date().toISOString(), locale)}
         </AppText>
-        <View style={{ height: spacing.lg }} />
       </ScrollScreen>
-    </View>
+    </Screen>
   );
 }

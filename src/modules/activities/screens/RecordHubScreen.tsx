@@ -1,10 +1,10 @@
-import { Ionicons } from "@expo/vector-icons";
+import { AppIcon } from "@/components/ui/AppIcon";
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Pressable, View } from "react-native";
 
 import { OfflineBanner } from "@/components/feedback/States";
-import { AppBar, ScrollScreen } from "@/components/layout/Screen";
+import { AppBar, Screen, ScrollScreen } from "@/components/layout/Screen";
 import { AppText, Button, Card, ListRow, SectionHeader } from "@/components/ui";
 import { getLocale } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme/ThemeProvider";
@@ -22,9 +22,9 @@ export function RecordHubScreen() {
   const recent = (activities.data ?? []).slice(0, 3);
 
   return (
-    <View style={{ flex: 1 }}>
+    <Screen edges={["top"]}>
       <AppBar title={t("activities:record")} subtitle={t("home:startRecord")} />
-      <ScrollScreen>
+      <ScrollScreen withTabBarInset topInset={false}>
         <OfflineBanner />
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: spacing.sm }}>
           {ACTIVITY_TYPES.map((type) => {
@@ -61,10 +61,9 @@ export function RecordHubScreen() {
                     minHeight: 108,
                   }}
                 >
-                  <Ionicons
-                    name={(typeMeta?.icon ?? "walk-outline") as never}
-                    size={26}
-                    color={colors.accent}
+                  <AppIcon
+                    name={(typeMeta?.icon ?? "fitness-outline") as string}
+                    size={30}
                   />
                   <AppText variant="heading">{meta}</AppText>
                   <AppText variant="caption" color="textMuted">
@@ -119,6 +118,6 @@ export function RecordHubScreen() {
           )}
         </Card>
       </ScrollScreen>
-    </View>
+    </Screen>
   );
 }

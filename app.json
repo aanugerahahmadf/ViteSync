@@ -44,7 +44,7 @@
         {
           "backgroundColor": "#208AEF",
           "image": "./assets/images/splash-icon.png",
-           "imageWidth": 76
+          "imageWidth": 76
         }
       ],
       "expo-sqlite",
@@ -70,7 +70,8 @@
       "expo-secure-store",
       "expo-web-browser",
       "@clerk/expo-google-signin",
-      "expo-observe"
+      "expo-observe",
+      "expo-font"
     ],
     "experiments": {
       "typedRoutes": false,

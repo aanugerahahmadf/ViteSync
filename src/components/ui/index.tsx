@@ -1,6 +1,7 @@
-import { Ionicons } from "@expo/vector-icons";
 import { Image } from "expo-image";
 import { forwardRef, type ComponentRef, type ReactNode } from "react";
+
+import { AppIcon } from "./AppIcon";
 import {
   ActivityIndicator,
   Pressable,
@@ -72,7 +73,7 @@ export function Button({
   variant?: "primary" | "secondary" | "ghost" | "danger";
   disabled?: boolean;
   loading?: boolean;
-  icon?: React.ComponentProps<typeof Ionicons>["name"];
+  icon?: string;
   fullWidth?: boolean;
   testID?: string;
 }) {
@@ -118,7 +119,7 @@ export function Button({
         <ActivityIndicator color={foreground} />
       ) : (
         <>
-          {icon ? <Ionicons name={icon} size={18} color={foreground} /> : null}
+          {icon ? <AppIcon name={icon} size={18} tintColor={foreground} /> : null}
           <AppText variant="label" color={foreground} style={styles.buttonLabel}>
             {label}
           </AppText>
@@ -232,6 +233,7 @@ export const FormField = forwardRef<ComponentRef<typeof TextInput>, {
             paddingHorizontal: spacing.md,
             paddingVertical: spacing.md,
             fontSize: 16,
+            fontFamily: "InstrumentSans-Regular",
             minHeight: 48,
           },
           style,
@@ -291,7 +293,7 @@ export function StatTile({
   label: string;
   value: string;
   unit?: string;
-  icon?: React.ComponentProps<typeof Ionicons>["name"];
+  icon?: string;
 }) {
   const { colors, radii, spacing } = useTheme();
   return (
@@ -307,7 +309,7 @@ export function StatTile({
         gap: 2,
       }}
     >
-      {icon ? <Ionicons name={icon} size={18} color={colors.accent} /> : null}
+      {icon ? <AppIcon name={icon} size={18} /> : null}
       <AppText variant="caption" color="textMuted">
         {label}
       </AppText>
@@ -408,16 +410,16 @@ export function ListRow({
   label: string;
   value?: string;
   onPress?: () => void;
-  icon?: React.ComponentProps<typeof Ionicons>["name"];
+  icon?: string;
   destructive?: boolean;
   right?: ReactNode;
 }) {
-  const { colors, spacing } = useTheme();
+  const { spacing } = useTheme();
   const content = (
     <View style={[styles.rowBetween, { paddingVertical: spacing.md, gap: spacing.md }]}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.md, flex: 1 }}>
         {icon ? (
-          <Ionicons name={icon} size={20} color={destructive ? colors.danger : colors.textMuted} />
+          <AppIcon name={icon} size={20} />
         ) : null}
         <AppText variant="body" color={destructive ? "danger" : "text"} style={{ flex: 1 }}>
           {label}
@@ -431,7 +433,7 @@ export function ListRow({
             </AppText>
           ) : null}
           {onPress ? (
-            <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
+            <AppIcon name="chevron-forward" size={16} />
           ) : null}
         </View>
       )}

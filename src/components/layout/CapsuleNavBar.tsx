@@ -1,65 +1,49 @@
-import { Ionicons } from "@expo/vector-icons";
-import { BlurView } from "expo-blur";
+import { AppIcon } from "@/components/ui/AppIcon";
 import type { BottomTabBarProps } from "expo-router/js-tabs";
-import { Platform, Pressable, StyleSheet, View } from "react-native";
+import { useEffect, useState } from "react";
+import { Animated, Pressable, StyleSheet, View } from "react-native";
 
-import { AppText } from "@/components/ui";
 import { useTheme } from "@/lib/theme/ThemeProvider";
 
-const ICONS: Record<string, React.ComponentProps<typeof Ionicons>["name"]> = {
+const ICONS: Record<string, string> = {
   index: "home-outline",
-  activities: "list-outline",
+  activities: "search",
   record: "add",
-  community: "people-outline",
+  community: "heart-outline",
   profile: "person-outline",
 };
 
-const ACTIVE_ICONS: Record<string, React.ComponentProps<typeof Ionicons>["name"]> = {
-  index: "home",
-  activities: "list",
-  record: "add",
-  community: "people",
-  profile: "person",
-};
-
-function withAlpha(color: string, alpha: number): string {
-  if (!color.startsWith("#") || (color.length !== 7 && color.length !== 4)) return color;
-  const hex = color.length === 4
-    ? color.slice(1).split("").map((value) => value + value).join("")
-    : color.slice(1);
-  const red = Number.parseInt(hex.slice(0, 2), 16);
-  const green = Number.parseInt(hex.slice(2, 4), 16);
-  const blue = Number.parseInt(hex.slice(4, 6), 16);
-  return `rgba(${red}, ${green}, ${blue}, ${alpha})`;
-}
+const NAV_BLUE = "#2F70D9";
 
 export function CapsuleNavBar({ state, descriptors, emitter, navigateToTab, insets }: BottomTabBarProps) {
-  const { colors, radii, spacing } = useTheme();
+  const { colors } = useTheme();
+  const [centerScale] = useState(() => new Animated.Value(1));
+  const routes = Array.from(state.routes);
+
+  useEffect(() => {
+    centerScale.setValue(0.88);
+    Animated.spring(centerScale, {
+      toValue: 1,
+      useNativeDriver: true,
+      damping: 12,
+      stiffness: 180,
+      mass: 0.7,
+    }).start();
+  }, [centerScale, state.index]);
 
   return (
-    <View
-      pointerEvents="box-none"
-      style={[styles.wrapper, { bottom: Math.max(insets.bottom, spacing.md) }]}
-    >
+    <View pointerEvents="box-none" style={styles.wrapper}>
       <View
         style={[
-           styles.bar,
-           {
-             backgroundColor: "transparent",
-             borderColor: colors.border,
-            borderRadius: radii.pill,
-            paddingHorizontal: spacing.sm,
-             shadowColor: "#000",
-           },
-         ]}
-       >
-         <BlurView
-           intensity={50}
-           tint="default"
-           blurMethod="dimezisBlurViewSdk31Plus"
-           style={[StyleSheet.absoluteFill, { backgroundColor: withAlpha(colors.surface, 0.5) }]}
-         />
-         {state.routes.map((route, index) => {
+          styles.bar,
+          {
+            backgroundColor: colors.surface,
+            borderTopColor: colors.border,
+            paddingBottom: Math.max(insets.bottom, 10),
+          },
+        ]}
+      >
+        {routes.map((route, index) => {
           const focused = state.index === index;
           const isRecord = route.name === "record";
           const label =
@@ -80,21 +64,22 @@ export function CapsuleNavBar({ state, descriptors, emitter, navigateToTab, inse
 
           if (isRecord) {
             return (
-              <Pressable
-                key={route.key}
-                accessibilityRole="button"
-                accessibilityLabel={String(label)}
-                onPress={onPress}
-                style={({ pressed }) => [
-                  styles.recordButton,
-                  {
-                    backgroundColor: colors.accent,
-                    opacity: pressed ? 0.85 : 1,
-                  },
-                ]}
-              >
-                <Ionicons name="add" size={30} color={colors.onAccent} />
-              </Pressable>
+              <Animated.View key={route.key} style={[styles.recordSlot, { transform: [{ scale: centerScale }] }]}>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={String(label)}
+                  onPress={onPress}
+                  style={({ pressed }) => [
+                    styles.recordButton,
+                    {
+                      backgroundColor: NAV_BLUE,
+                      opacity: pressed ? 0.82 : 1,
+                    },
+                  ]}
+                >
+                  <AppIcon name="add" size={32} tintColor="#FFFFFF" />
+                </Pressable>
+              </Animated.View>
             );
           }
 
@@ -105,18 +90,14 @@ export function CapsuleNavBar({ state, descriptors, emitter, navigateToTab, inse
               accessibilityState={{ selected: focused }}
               accessibilityLabel={String(label)}
               onPress={onPress}
-              style={styles.item}
+              style={({ pressed }) => [styles.item, { opacity: pressed ? 0.65 : 1 }]}
             >
-              <Ionicons
-                name={focused ? ACTIVE_ICONS[route.name] ?? "ellipse" : ICONS[route.name] ?? "ellipse"}
-                size={22}
-                color={focused ? colors.accent : colors.textMuted}
+              <AppIcon
+                name={ICONS[route.name] ?? "sparkles-outline"}
+                size={focused ? 30 : 28}
+                tintColor={NAV_BLUE}
+                style={{ opacity: focused ? 1 : 0.82 }}
               />
-              {focused ? (
-                <AppText variant="caption" color="accent" numberOfLines={1}>
-                  {String(label)}
-                </AppText>
-              ) : null}
             </Pressable>
           );
         })}
@@ -128,45 +109,49 @@ export function CapsuleNavBar({ state, descriptors, emitter, navigateToTab, inse
 const styles = StyleSheet.create({
   wrapper: {
     position: "absolute",
-    left: 16,
-    right: 16,
-    alignItems: "center",
+    left: 0,
+    right: 0,
+    bottom: 0,
+    alignItems: "stretch",
   },
   bar: {
-    position: "relative",
-    overflow: "hidden",
     flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    width: "100%",
-    maxWidth: 520,
-    minHeight: 64,
-    borderWidth: StyleSheet.hairlineWidth,
-    paddingVertical: 6,
-    ...Platform.select({
-      ios: {
-        shadowOpacity: 0.12,
-        shadowRadius: 16,
-        shadowOffset: { width: 0, height: 6 },
-      },
-      android: { elevation: 12 },
-      default: {},
-    }),
+    alignItems: "flex-end",
+    justifyContent: "space-around",
+    minHeight: 82,
+    paddingTop: 14,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    shadowColor: "#000",
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: -4 },
+    elevation: 12,
   },
   item: {
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    minHeight: 48,
-    gap: 2,
+    minHeight: 50,
+  },
+  recordSlot: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "flex-start",
+    minHeight: 72,
+    marginTop: -38,
   },
   recordButton: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+    width: 72,
+    height: 72,
+    borderRadius: 36,
+    borderWidth: 8,
+    borderColor: "#EAF1FC",
     alignItems: "center",
     justifyContent: "center",
-    marginTop: -18,
-    marginHorizontal: 4,
+    shadowColor: NAV_BLUE,
+    shadowOpacity: 0.24,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 5 },
+    elevation: 8,
   },
 });

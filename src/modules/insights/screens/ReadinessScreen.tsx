@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
 import { QueryBoundary } from "@/components/feedback/States";
-import { AppBar, ScrollScreen } from "@/components/layout/Screen";
+import { Screen, AppBar, ScrollScreen } from "@/components/layout/Screen";
 import { AppText, Button, Card, ProgressBar, SectionHeader, StatTile } from "@/components/ui";
 import { formatDate } from "@/lib/format";
 import { getLocale } from "@/lib/i18n";
@@ -26,9 +26,9 @@ export function ReadinessScreen() {
   const { readiness, smartReport, isLoading, isError, refetch } = useReadiness();
 
   return (
-    <View style={{ flex: 1 }}>
+    <Screen edges={["top"]}>
       <AppBar title={t("insights:readiness")} subtitle={t("insights:subtitle")} back />
-      <ScrollScreen>
+      <ScrollScreen topInset={false}>
         <QueryBoundary
           isLoading={isLoading}
           isError={isError}
@@ -122,6 +122,6 @@ export function ReadinessScreen() {
           <DisclaimerBanner />
         </QueryBoundary>
       </ScrollScreen>
-    </View>
+    </Screen>
   );
 }

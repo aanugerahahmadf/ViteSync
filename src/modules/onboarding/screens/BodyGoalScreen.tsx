@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 
-import { AppBar, ScrollScreen } from "@/components/layout/Screen";
+import { Screen, AppBar, ScrollScreen } from "@/components/layout/Screen";
 import { AppText, Button, Chip, FormField } from "@/components/ui";
 import { useSession } from "@/lib/auth/SessionProvider";
 import { setLocale } from "@/lib/i18n";
@@ -87,13 +87,13 @@ export function BodyGoalScreen() {
   };
 
   return (
-    <View style={{ flex: 1 }}>
+    <Screen edges={["top"]}>
       <AppBar
         title={t("onboarding:bodyTitle")}
         subtitle={t("onboarding:step", { current: 3, total: 3 })}
         back
       />
-      <ScrollScreen>
+      <ScrollScreen topInset={false}>
         <FormField
           label={t("onboarding:height", { unit: t("common:cm") })}
           required
@@ -163,6 +163,6 @@ export function BodyGoalScreen() {
           icon="checkmark"
         />
       </ScrollScreen>
-    </View>
+    </Screen>
   );
 }

@@ -1,4 +1,4 @@
-import { Ionicons } from "@expo/vector-icons";
+import { AppIcon } from "@/components/ui/AppIcon";
 import { useTranslation } from "react-i18next";
 import type { ReactNode } from "react";
 import { ActivityIndicator, View } from "react-native";
@@ -43,7 +43,7 @@ export function ErrorState({
         borderColor: colors.border,
       }}
     >
-      <Ionicons name="alert-circle-outline" size={36} color={colors.danger} />
+      <AppIcon name="alert-circle-outline" size={36} />
       <AppText variant="heading" align="center">
         {title ?? t("common:errorTitle")}
       </AppText>
@@ -74,12 +74,12 @@ export function EmptyState({
   message?: string;
   ctaLabel?: string;
   onCta?: () => void;
-  icon?: React.ComponentProps<typeof Ionicons>["name"];
+  icon?: string;
 }) {
-  const { colors, spacing } = useTheme();
+  const { spacing } = useTheme();
   return (
     <View style={{ padding: spacing.xl, alignItems: "center", gap: spacing.md }}>
-      <Ionicons name={icon} size={40} color={colors.textMuted} />
+      <AppIcon name={icon} size={40} />
       <AppText variant="heading" align="center">
         {title}
       </AppText>
@@ -112,7 +112,7 @@ export function OfflineBanner() {
         padding: spacing.md,
       }}
     >
-      <Ionicons name="cloud-offline-outline" size={18} color={colors.warning} />
+      <AppIcon name="cloud-offline-outline" size={18} />
       <AppText variant="caption" color="textMuted" style={{ flex: 1 }}>
         {t("common:offline")}
       </AppText>
@@ -133,7 +133,7 @@ export function DisclaimerBanner({ text }: { text?: string }) {
         padding: spacing.md,
       }}
     >
-      <Ionicons name="information-circle-outline" size={18} color={colors.accent} />
+      <AppIcon name="information-circle-outline" size={18} />
       <AppText variant="caption" color="textMuted" style={{ flex: 1 }}>
         {text ?? t("insights:disclaimer")}
       </AppText>
@@ -167,7 +167,7 @@ export function QueryBoundary({
   emptyMessage?: string;
   emptyCtaLabel?: string;
   onEmptyCta?: () => void;
-  emptyIcon?: React.ComponentProps<typeof Ionicons>["name"];
+  emptyIcon?: string;
   children: ReactNode;
 }) {
   return (

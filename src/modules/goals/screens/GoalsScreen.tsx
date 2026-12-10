@@ -2,7 +2,7 @@ import { useState } from "react";
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Alert } from "react-native";
-import { AppBar, ScrollScreen } from "@/components/layout/Screen";
+import { AppBar, Screen, ScrollScreen } from "@/components/layout/Screen";
 import { QueryBoundary } from "@/components/feedback/States";
 import { AppText, Button, Card, Chip, FormField } from "@/components/ui";
 import { useCreateGoal, useDeleteGoal, useGoals } from "../hooks/useGoals";
@@ -13,9 +13,9 @@ export function GoalsScreen() {
   const query = useGoals();
   const remove = useDeleteGoal();
   return (
-    <>
+    <Screen edges={["top"]}>
       <AppBar title={t("goals:title")} back right={<Button label={t("common:add")} onPress={() => router.push("/goals/new")} fullWidth={false} />} />
-      <ScrollScreen>
+      <ScrollScreen topInset={false}>
         <QueryBoundary isLoading={query.isLoading} isError={query.isError} error={query.error} onRetry={() => void query.refetch()} emptyTitle={t("goals:empty")} emptyMessage={t("goals:emptyHint")} isEmpty={!query.data?.length}>
           {query.data?.map((goal) => (
             <Card key={goal.id}>
@@ -26,7 +26,7 @@ export function GoalsScreen() {
           ))}
         </QueryBoundary>
       </ScrollScreen>
-    </>
+    </Screen>
   );
 }
 
@@ -45,5 +45,5 @@ export function NewGoalScreen() {
       Alert.alert(t("common:errorTitle"), t("goals:saveFailed"));
     }
   }
-  return <><AppBar title={t("goals:create")} back /><ScrollScreen><Card><AppText variant="heading">{t("goals:kind")}</AppText>{GOAL_KINDS.map((item) => <Chip key={item} label={item.replaceAll("_", " ")} selected={kind === item} onPress={() => setKind(item)} />)}<FormField label={`${t("goals:target")} (${GOAL_UNITS[kind]})`} value={target} onChangeText={setTarget} keyboardType="decimal-pad" /><Button label={t("goals:save")} onPress={() => void save()} loading={create.isPending} /></Card></ScrollScreen></>;
+  return <Screen edges={["top"]}><AppBar title={t("goals:create")} back /><ScrollScreen topInset={false}><Card><AppText variant="heading">{t("goals:kind")}</AppText>{GOAL_KINDS.map((item) => <Chip key={item} label={item.replaceAll("_", " ")} selected={kind === item} onPress={() => setKind(item)} />)}<FormField label={`${t("goals:target")} (${GOAL_UNITS[kind]})`} value={target} onChangeText={setTarget} keyboardType="decimal-pad" /><Button label={t("goals:save")} onPress={() => void save()} loading={create.isPending} /></Card></ScrollScreen></Screen>;
 }

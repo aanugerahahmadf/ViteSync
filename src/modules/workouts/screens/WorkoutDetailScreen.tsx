@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { AppBar, ScrollScreen } from "@/components/layout/Screen";
+import { Screen, AppBar, ScrollScreen } from "@/components/layout/Screen";
 import { AppText, Button, Card } from "@/components/ui";
 import { useExercises } from "@/modules/gym/hooks/useGym";
 import { buildWorkoutPlan } from "@/modules/gym/services/workout-plan.service";
@@ -18,9 +18,9 @@ export function WorkoutDetailScreen() {
     goal: focus?.replaceAll("_", " ") ?? "full body",
   });
   return (
-    <>
+    <Screen edges={["top"]}>
       <AppBar title={t("workouts:generator")} back />
-      <ScrollScreen>
+      <ScrollScreen topInset={false}>
         <Card>
           <AppText variant="display">{plan.title}</AppText>
           <AppText color="textMuted">{plan.duration_minutes} min · {plan.level}</AppText>
@@ -45,6 +45,6 @@ export function WorkoutDetailScreen() {
           {plan.safety_notes.map((note) => <AppText key={note} color="textMuted">• {note}</AppText>)}
         </Card>
       </ScrollScreen>
-    </>
+    </Screen>
   );
 }

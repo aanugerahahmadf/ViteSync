@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Alert, View } from "react-native";
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { AppBar, ScrollScreen } from "@/components/layout/Screen";
+import { Screen, AppBar, ScrollScreen } from "@/components/layout/Screen";
 import { AppText, Button, Card, Chip, FormField } from "@/components/ui";
 import { useCreateSymptom, useSymptoms } from "../hooks/useSymptoms";
 import { SYMPTOMS, triageSymptom, type SymptomCode } from "../types/symptom.types";
@@ -30,9 +30,9 @@ export function SymptomCheckScreen() {
   }
 
   return (
-    <>
+    <Screen edges={["top"]}>
       <AppBar title={t("health:symptomTitle")} back />
-      <ScrollScreen>
+      <ScrollScreen topInset={false}>
         <Card>
           <AppText variant="heading">{t("health:symptomDisclaimerTitle")}</AppText>
           <AppText color="textMuted">{t("health:symptomDisclaimerBody")}</AppText>
@@ -57,6 +57,6 @@ export function SymptomCheckScreen() {
           </Card>
         ))}
       </ScrollScreen>
-    </>
+    </Screen>
   );
 }

@@ -1,9 +1,9 @@
-import { Ionicons } from "@expo/vector-icons";
+import { AppIcon } from "@/components/ui/AppIcon";
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { Pressable, View } from "react-native";
+import { Pressable } from "react-native";
 
-import { AppBar, ScrollScreen } from "@/components/layout/Screen";
+import { Screen, AppBar, ScrollScreen } from "@/components/layout/Screen";
 import { AppText, Button, Card } from "@/components/ui";
 import { useTheme } from "@/lib/theme/ThemeProvider";
 
@@ -20,7 +20,7 @@ function ConsentRow({
   onChange: (next: boolean) => void;
   required?: boolean;
 }) {
-  const { colors, spacing } = useTheme();
+  const { spacing } = useTheme();
   return (
     <Pressable
       accessibilityRole="checkbox"
@@ -29,10 +29,10 @@ function ConsentRow({
       onPress={() => onChange(!value)}
       style={{ flexDirection: "row", gap: spacing.md, alignItems: "flex-start", paddingVertical: 6 }}
     >
-      <Ionicons
+      <AppIcon
         name={value ? "checkbox" : "square-outline"}
         size={22}
-        color={value ? colors.accent : colors.textMuted}
+        style={{ opacity: value ? 1 : 0.55 }}
       />
       <AppText variant="body" style={{ flex: 1 }}>
         {label}
@@ -49,9 +49,9 @@ export function ConsentScreen() {
   const valid = draft.consents.health && draft.consents.terms;
 
   return (
-    <View style={{ flex: 1 }}>
+    <Screen edges={["top"]}>
       <AppBar title={t("onboarding:disclaimerTitle")} subtitle={t("onboarding:step", { current: 1, total: 3 })} />
-      <ScrollScreen>
+      <ScrollScreen topInset={false}>
         <Card>
           <AppText variant="body">{t("onboarding:disclaimerBody")}</AppText>
         </Card>
@@ -85,6 +85,6 @@ export function ConsentScreen() {
            onPress={() => router.push("/complete-profile/profile")}
         />
       </ScrollScreen>
-    </View>
+    </Screen>
   );
 }

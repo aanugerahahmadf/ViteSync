@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, View } from "react-native";
 
-import { AppBar, ScrollScreen } from "@/components/layout/Screen";
+import { Screen, AppBar, ScrollScreen } from "@/components/layout/Screen";
 import { AppText, Button, Chip, FormField } from "@/components/ui";
 import { getLocale } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme/ThemeProvider";
@@ -98,9 +98,9 @@ export function NewActivityScreen() {
   const visibilities: ActivityVisibility[] = ["public", "followers", "private"];
 
   return (
-    <View style={{ flex: 1 }}>
+    <Screen edges={["top"]}>
       <AppBar title={t("activities:new")} back />
-      <ScrollScreen>
+      <ScrollScreen topInset={false}>
         <AppText variant="label" color="textMuted">
           {t("activities:type")}
         </AppText>
@@ -197,6 +197,6 @@ export function NewActivityScreen() {
           onPress={() => void save()}
         />
       </ScrollScreen>
-    </View>
+    </Screen>
   );
 }

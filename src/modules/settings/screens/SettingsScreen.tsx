@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { AppBar, ScrollScreen } from "@/components/layout/Screen";
+import { AppBar, Screen, ScrollScreen } from "@/components/layout/Screen";
 import { AppText, Button, Card, Chip } from "@/components/ui";
 import { setLocale, type AppLocale } from "@/lib/i18n";
 import { useSession } from "@/lib/auth/SessionProvider";
@@ -16,7 +16,7 @@ export function SettingsHomeScreen() {
     ["account", t("settings:account")],
     ["about", t("settings:about")],
   ] as const;
-  return <><AppBar title={t("settings:title")} back /><ScrollScreen>{links.map(([path, label]) => <SettingsLink key={path} label={label} onPress={() => router.push(`/settings/${path}` as never)} />)}</ScrollScreen></>;
+  return <Screen edges={["top"]}><AppBar title={t("settings:title")} back /><ScrollScreen topInset={false}>{links.map(([path, label]) => <SettingsLink key={path} label={label} onPress={() => router.push(`/settings/${path}` as never)} />)}</ScrollScreen></Screen>;
 }
 export function LanguageSettingsScreen() {
   const { t } = useTranslation();
@@ -43,8 +43,8 @@ export function AccountSettingsScreen() {
 }
 export function AboutScreen() {
   const { t } = useTranslation();
-  return <><AppBar title={t("settings:about")} back /><ScrollScreen><Card><AppText variant="heading">ViteSync</AppText><AppText color="textMuted">{t("settings:disclaimerBody")}</AppText></Card></ScrollScreen></>;
+  return <Screen edges={["top"]}><AppBar title={t("settings:about")} back /><ScrollScreen topInset={false}><Card><AppText variant="heading">ViteSync</AppText><AppText color="textMuted">{t("settings:disclaimerBody")}</AppText></Card></ScrollScreen></Screen>;
 }
 function PreferenceScreen({ title, options }: { title: string; options: [string, (() => void) | undefined][] }) {
-  return <><AppBar title={title} back /><ScrollScreen><Card>{options.map(([label, onPress]) => <Chip key={label} label={label} onPress={onPress ?? (() => undefined)} />)}</Card></ScrollScreen></>;
+  return <Screen edges={["top"]}><AppBar title={title} back /><ScrollScreen topInset={false}><Card>{options.map(([label, onPress]) => <Chip key={label} label={label} onPress={onPress ?? (() => undefined)} />)}</Card></ScrollScreen></Screen>;
 }

@@ -2,7 +2,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Alert, View } from "react-native";
 
-import { AppBar, ScrollScreen } from "@/components/layout/Screen";
+import { Screen, AppBar, ScrollScreen } from "@/components/layout/Screen";
 import { AppText, Button, Card, StatTile } from "@/components/ui";
 import { formatDistance, formatDuration, formatPace } from "@/lib/format";
 import { useTheme } from "@/lib/theme/ThemeProvider";
@@ -69,9 +69,9 @@ export function RecordingScreen() {
         : t("activities:gpsSearching");
 
   return (
-    <View style={{ flex: 1 }}>
+    <Screen edges={["top"]}>
       <AppBar title={activityLabel(type, "id")} subtitle={t("activities:recording")} back />
-      <ScrollScreen>
+      <ScrollScreen topInset={false}>
         {recorder.permission === "denied" ? (
           <Card style={{ gap: spacing.sm }}>
             <AppText variant="heading">{t("activities:permissionTitle")}</AppText>
@@ -153,6 +153,6 @@ export function RecordingScreen() {
           </>
         )}
       </ScrollScreen>
-    </View>
+    </Screen>
   );
 }

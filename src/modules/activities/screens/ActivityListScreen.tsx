@@ -1,11 +1,11 @@
-import { Ionicons } from "@expo/vector-icons";
+import { AppIcon } from "@/components/ui/AppIcon";
 import { router } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, View } from "react-native";
 
 import { QueryBoundary } from "@/components/feedback/States";
-import { AppBar, ScrollScreen } from "@/components/layout/Screen";
+import { AppBar, Screen, ScrollScreen } from "@/components/layout/Screen";
 import { AppText, Badge, Button, Card, Chip } from "@/components/ui";
 import {
   formatDate,
@@ -37,7 +37,7 @@ export function ActivityListScreen() {
   const data = filter === "all" ? all : all.filter((activity) => activity.type === filter);
 
   return (
-    <View style={{ flex: 1 }}>
+    <Screen edges={["top"]}>
       <AppBar
         title={t("activities:title")}
         right={
@@ -50,6 +50,8 @@ export function ActivityListScreen() {
         }
       />
       <ScrollScreen
+        withTabBarInset
+        topInset={false}
         refreshing={activities.isRefetching}
         onRefresh={() => void activities.refetch()}
       >
@@ -109,10 +111,9 @@ export function ActivityListScreen() {
                         justifyContent: "center",
                       }}
                     >
-                      <Ionicons
-                        name={(meta?.icon ?? "fitness-outline") as never}
-                        size={22}
-                        color={colors.accent}
+                      <AppIcon
+                        name={(meta?.icon ?? "fitness-outline") as string}
+                        size={24}
                       />
                     </View>
                     <View style={{ flex: 1 }}>
@@ -143,6 +144,6 @@ export function ActivityListScreen() {
           })}
         </QueryBoundary>
       </ScrollScreen>
-    </View>
+    </Screen>
   );
 }

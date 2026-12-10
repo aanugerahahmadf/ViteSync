@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { Alert, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
-import { AppBar, ScrollScreen } from "@/components/layout/Screen";
+import { Screen, AppBar, ScrollScreen } from "@/components/layout/Screen";
 import { QueryBoundary } from "@/components/feedback/States";
 import { AppText, Button, Card, Chip, FormField } from "@/components/ui";
 import { useHealthMetrics, useLogHealthMetric } from "../hooks/useHealth";
@@ -35,9 +35,9 @@ export function HealthLogScreen() {
   }
 
   return (
-    <>
+    <Screen edges={["top"]}>
       <AppBar title={t("health:logTitle")} back />
-      <ScrollScreen>
+      <ScrollScreen topInset={false}>
         <Card>
           <AppText variant="heading">{t("health:metric")}</AppText>
           <AppText color="textMuted">{t("health:logSubtitle")}</AppText>
@@ -55,6 +55,6 @@ export function HealthLogScreen() {
           {query.data?.metrics.slice(0, 5).map((item) => <Card key={item.id}><AppText>{item.metric.replaceAll("_", " ")} · {item.value} {item.unit}</AppText></Card>)}
         </QueryBoundary>
       </ScrollScreen>
-    </>
+    </Screen>
   );
 }

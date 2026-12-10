@@ -3,7 +3,7 @@ import { useState } from "react";
 import { router } from "expo-router";
 import { View } from "react-native";
 
-import { AppBar, ScrollScreen } from "@/components/layout/Screen";
+import { Screen, AppBar, ScrollScreen } from "@/components/layout/Screen";
 import { AppText, Button, Chip, FormField } from "@/components/ui";
 import { setLocale } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme/ThemeProvider";
@@ -48,13 +48,13 @@ export function ProfileBasicsScreen() {
   ];
 
   return (
-    <View style={{ flex: 1 }}>
+    <Screen edges={["top"]}>
       <AppBar
         title={t("onboarding:profileTitle")}
         subtitle={t("onboarding:step", { current: 2, total: 3 })}
         back
       />
-      <ScrollScreen>
+      <ScrollScreen topInset={false}>
         <AppText variant="body" color="textMuted">
           {t("onboarding:profileSubtitle")}
         </AppText>
@@ -136,6 +136,6 @@ export function ProfileBasicsScreen() {
         </View>
         <Button label={t("onboarding:continue")} onPress={submit} />
       </ScrollScreen>
-    </View>
+    </Screen>
   );
 }

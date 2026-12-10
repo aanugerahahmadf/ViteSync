@@ -3,10 +3,14 @@ import * as Sentry from "@sentry/react-native";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
+import * as SplashScreen from "expo-splash-screen";
+import { useFonts } from "expo-font";
 
 import { AppProviders } from "@/app-providers/AppProviders";
 import { i18n } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme/ThemeProvider";
+
+void SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
 Sentry.init({
   dsn: "https://50ce72391fb2130ed2c176bd63f48a69@o4509859268853760.ingest.de.sentry.io/4512571600142416",
@@ -56,6 +60,21 @@ function RootNavigator() {
 }
 
 export default function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts({
+    "InstrumentSans-Regular": require("../../assets/fonts/Instrument_Sans/static/InstrumentSans-Regular.ttf"),
+    "InstrumentSans-SemiBold": require("../../assets/fonts/Instrument_Sans/static/InstrumentSans-SemiBold.ttf"),
+  });
+
+  useEffect(() => {
+    if (fontsLoaded || fontError) {
+      void SplashScreen.hideAsync().catch(() => undefined);
+    }
+  }, [fontsLoaded, fontError]);
+
+  if (!fontsLoaded && !fontError) {
+    return null;
+  }
+
   return (
     <AppProviders>
       <RootNavigator />
@@ -89,8 +108,8 @@ const styles = StyleSheet.create({
     padding: 24,
     backgroundColor: "#0B0D12",
   },
-  title: { fontSize: 20, fontWeight: "700", textAlign: "center", color: "#F3F4F6" },
-  message: { fontSize: 14, textAlign: "center", color: "#9BA1AE" },
+  title: { fontSize: 20, fontWeight: "600", fontFamily: "InstrumentSans-SemiBold", textAlign: "center", color: "#F3F4F6" },
+  message: { fontSize: 14, fontFamily: "InstrumentSans-Regular", textAlign: "center", color: "#9BA1AE" },
   button: {
     alignSelf: "center",
     borderRadius: 999,
@@ -98,5 +117,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 12,
   },
-  buttonText: { color: "#fff", fontWeight: "600" },
+  buttonText: { color: "#fff", fontWeight: "600", fontFamily: "InstrumentSans-SemiBold" },
 });

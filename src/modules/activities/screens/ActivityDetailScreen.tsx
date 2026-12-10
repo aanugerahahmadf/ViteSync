@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Alert, View } from "react-native";
 
 import { EmptyState, QueryBoundary } from "@/components/feedback/States";
-import { AppBar, ScrollScreen } from "@/components/layout/Screen";
+import { Screen, AppBar, ScrollScreen } from "@/components/layout/Screen";
 import {
   AppText,
   Badge,
@@ -57,9 +57,9 @@ export function ActivityDetailScreen() {
   const pace = data ? paceSecondsPerKm(Number(data.distance_m), Number(data.duration_s)) : 0;
 
   return (
-    <View style={{ flex: 1 }}>
+    <Screen edges={["top"]}>
       <AppBar title={t("activities:detail")} back />
-      <ScrollScreen>
+      <ScrollScreen topInset={false}>
         <QueryBoundary
           isLoading={activity.isLoading}
           isError={activity.isError}
@@ -167,6 +167,6 @@ export function ActivityDetailScreen() {
           )}
         </QueryBoundary>
       </ScrollScreen>
-    </View>
+    </Screen>
   );
 }
